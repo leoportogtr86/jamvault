@@ -1,14 +1,14 @@
-# vinext-starter
+# Jamvault
 
-A clean full-stack starter running on
-[vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
-Drizzle support.
+Biblioteca de backing tracks para estudar guitarra, organizada por estilo, tonalidade e andamento.
 
-## Prerequisites
+O projeto usa um template full stack baseado no [vinext](https://github.com/cloudflare/vinext), com suporte opcional ao Cloudflare D1 e ao Drizzle.
+
+## Pré-requisitos
 
 - Node.js `>=22.13.0`
 
-## Quick Start
+## Como rodar localmente
 
 ```bash
 npm install
@@ -16,28 +16,24 @@ npm run dev
 npm run build
 ```
 
-This starter does not use `wrangler.jsonc`.
+Este template não usa `wrangler.jsonc`.
 
-## Included Shape
+## Estrutura do projeto
 
-- edit site code under `app/`
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
-- `vite.config.ts` simulates declared bindings for local development
-- `db/schema.ts` starts intentionally empty
-- `examples/d1/` contains an optional D1 example surface
-- `drizzle.config.ts` supports local migration generation when needed
+- `app/`: código do site.
+- `.openai/hosting.json`: declara as vinculações opcionais do Sites com D1 e R2.
+- `vite.config.ts`: simula localmente as vinculações declaradas.
+- `db/schema.ts`: arquivo de esquema, inicialmente vazio por padrão.
+- `examples/d1/`: exemplo opcional de integração com D1.
+- `drizzle.config.ts`: permite gerar migrações locais quando necessário.
 
-## Workspace Auth Headers
+## Cabeçalhos de autenticação do workspace
 
-OpenAI workspace sites can read the current user's email from
-`oai-authenticated-user-email`.
+Sites em workspaces da OpenAI podem ler o e-mail do usuário atual no cabeçalho `oai-authenticated-user-email`.
 
-SIWC-authenticated workspace sites may also receive
-`oai-authenticated-user-full-name` when the user's SIWC profile has a non-empty
-`name` claim. The full-name value is percent-encoded UTF-8 and is accompanied by
-`oai-authenticated-user-full-name-encoding: percent-encoded-utf-8`.
+Sites autenticados com **Entrar com ChatGPT (SIWC)** também podem receber o cabeçalho `oai-authenticated-user-full-name` quando o campo `name` do perfil SIWC está preenchido. O nome completo vem em UTF-8 com codificação percentual, indicada pelo cabeçalho `oai-authenticated-user-full-name-encoding: percent-encoded-utf-8`.
 
-Treat the full name as optional and fall back to email when it is absent:
+Trate o nome completo como opcional e use o e-mail se ele não estiver disponível:
 
 ```tsx
 import { headers } from "next/headers";
@@ -58,41 +54,30 @@ export default async function Home() {
 }
 ```
 
-## Optional Dispatch-Owned ChatGPT Sign-In
+## Login opcional com ChatGPT, gerenciado pelo Dispatch
 
-Import the ready-to-use helpers from `app/chatgpt-auth.ts` when the site needs
-optional or required ChatGPT sign-in:
+Importe as funções auxiliares de `app/chatgpt-auth.ts` quando o site precisar oferecer ou exigir login com ChatGPT:
 
-- Use `getChatGPTUser()` for optional signed-in UI.
-- Use `requireChatGPTUser(returnTo)` for server-rendered pages that should send
-  anonymous visitors through Sign in with ChatGPT.
-- Use `chatGPTSignInPath(returnTo)` and `chatGPTSignOutPath(returnTo)` for
-  browser links or actions.
-- Pass a same-origin relative `returnTo` path for the destination after sign-in
-  or sign-out. The helper validates and safely encodes it.
-- Mark protected pages with `export const dynamic = "force-dynamic"` because
-  they depend on per-request identity headers.
+- Use `getChatGPTUser()` quando a interface puder exibir informações da conta sem exigir login.
+- Use `requireChatGPTUser(returnTo)` em páginas renderizadas no servidor que devem redirecionar visitantes não autenticados para o login com ChatGPT.
+- Use `chatGPTSignInPath(returnTo)` e `chatGPTSignOutPath(returnTo)` em links ou ações no navegador.
+- Passe em `returnTo` um caminho relativo dentro da mesma origem para indicar o destino após entrar ou sair. A função valida e codifica esse caminho com segurança.
+- Marque as páginas protegidas com `export const dynamic = "force-dynamic"`, pois elas dependem dos cabeçalhos de identidade recebidos em cada requisição.
 
-Dispatch owns `/signin-with-chatgpt`, `/signout-with-chatgpt`, `/callback`, the
-OAuth cookies, and identity header injection. Do not implement app routes for
-those reserved paths. Routes that do not import and call the helper remain
-anonymous-compatible.
+O Dispatch gerencia as rotas `/signin-with-chatgpt`, `/signout-with-chatgpt` e `/callback`, os cookies do OAuth e a inclusão dos cabeçalhos de identidade. Não crie rotas do aplicativo para esses caminhos reservados. As rotas que não importam nem chamam a função auxiliar continuam acessíveis sem login.
 
-SIWC establishes identity only; it does not prove workspace membership. Use the
-Sites hosting platform's access policy controls for workspace-wide restrictions,
-or enforce explicit server-side membership or allowlist checks.
+O SIWC confirma a identidade do usuário, mas não comprova que ele pertence ao workspace. Para restringir o acesso no nível do workspace, use as políticas de acesso da plataforma Sites ou verifique no servidor se o usuário é membro ou consta na lista de permissões.
 
-Use SIWC for account pages, user-specific dashboards, saved records, and write
-actions tied to the current ChatGPT user. Leave public content anonymous.
+Use SIWC para páginas de conta, painéis individuais, registros salvos e ações de gravação vinculadas ao usuário atual do ChatGPT. Deixe o conteúdo público acessível sem login.
 
-## Useful Commands
+## Comandos úteis
 
-- `npm run dev`: start local development
-- `npm run build`: verify the vinext build output
-- `npm test`: build the starter and verify its rendered loading skeleton
-- `npm run db:generate`: generate Drizzle migrations after schema changes
+- `npm run dev`: inicia o ambiente de desenvolvimento local.
+- `npm run build`: verifica se o vinext gera o build.
+- `npm test`: gera o build e verifica se o esqueleto de carregamento é renderizado.
+- `npm run db:generate`: gera migrações do Drizzle após alterações no esquema.
 
-## Learn More
+## Saiba mais
 
-- [vinext Documentation](https://github.com/cloudflare/vinext)
-- [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+- [Documentação do vinext](https://github.com/cloudflare/vinext)
+- [Guia do Drizzle para D1](https://orm.drizzle.team/docs/get-started/d1-new)
