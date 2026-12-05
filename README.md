@@ -1,5 +1,7 @@
 # Jamvault
 
+**Site no GitHub Pages:** [Abrir Jamvault](https://leoportogtr86.github.io/jamvault/)
+
 Biblioteca de backing tracks para estudar guitarra, organizada por estilo, tonalidade e andamento.
 
 O projeto usa um template full stack baseado no [vinext](https://github.com/cloudflare/vinext), com suporte opcional ao Cloudflare D1 e ao Drizzle.
