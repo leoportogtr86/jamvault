@@ -258,3 +258,16 @@ footer > small { grid-column: 1/-1; border-top: 1px solid #333835; padding-top: 
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+/* Keep the disc artwork expressive and surrounding text readable. */
+:root{--orange-text:#ad321b}
+.hero h1{line-height:.98;letter-spacing:-.055em;margin:36px 0 26px}
+.hero h1 em,.section-number,.favorite.saved,.standard-kicker{color:var(--orange-text)}
+.player-section .section-number{color:#ff896a}
+.eyebrow{letter-spacing:.06em;font-size:12px}
+.nav button{letter-spacing:.02em;text-transform:none;font-size:14px}
+.now-playing .pulse{box-shadow:none}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ad321b;outline-offset:3px}
+.search:focus-within{outline:2px solid #ad321b;outline-offset:2px}
+@media(max-width:760px){.hero{min-height:auto;padding-top:42px}.hero h1{font-size:clamp(44px,13vw,76px);margin:24px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
